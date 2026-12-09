@@ -14,6 +14,7 @@ export default function NavBar({ user, onLogout }) {
       <Link to="/" style={{ textDecoration: 'none', color: '#111' }}>
         <strong>ПДД для СИМ</strong>
       </Link>
+        <Link to="/tests">Проверка знаний</Link>
       <div style={{ flex: 1 }} />
       {user ? (
         <>

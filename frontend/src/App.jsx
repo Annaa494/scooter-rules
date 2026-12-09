@@ -6,6 +6,8 @@ import TopicPage from './pages/TopicPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import { api, clearToken, getToken } from './api'
+import TestsPage from "./pages/TestsPage.jsx";
+import TestPage from "./pages/TestPage.jsx";
 
 export default function App() {
   const [user, setUser] = useState(null)
@@ -36,6 +38,8 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/topics/:id" element={<TopicPage />} />
+          <Route path="/tests" element={<TestsPage/>}/>
+          <Route path="/tests/:id" element={<TestPage/>} />
           <Route path="/login" element={user ? <Navigate to="/" /> : <LoginPage onLogin={setUser} />} />
           <Route path="/register" element={user ? <Navigate to="/" /> : <RegisterPage onLogin={setUser} />} />
         </Routes>
