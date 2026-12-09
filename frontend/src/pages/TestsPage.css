@@ -1,0 +1,95 @@
+
+/* Страница каталога тестов */
+
+.tests-page {
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+
+/* Заголовок страницы */
+
+.tests-page-header {
+  margin-bottom: 28px;
+}
+
+.tests-page-title {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tests-page-description {
+  max-width: 680px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* Сетка карточек */
+
+.tests-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(260px, 1fr)
+  );
+  gap: 18px;
+}
+
+
+/* Особенности карточек в каталоге */
+
+.test-card {
+  min-height: 170px;
+}
+
+.test-card .card__content {
+  min-height: 124px;
+}
+
+.test-card .card__description {
+  margin-bottom: 16px;
+}
+
+
+/* Информация о тесте */
+
+.test-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+
+  margin-top: auto;
+  padding-top: 8px;
+
+  color: var(--color-text-secondary);
+  font-size: 13px;
+}
+
+
+/* Адаптация для мобильных устройств */
+
+@media (max-width: 600px) {
+  .tests-page {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .tests-page-header {
+    margin-bottom: 22px;
+  }
+
+  .tests-page-title {
+    font-size: 26px;
+  }
+
+  .tests-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

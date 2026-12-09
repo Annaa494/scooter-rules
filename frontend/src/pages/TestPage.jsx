@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { tests } from '../data(temporary)/tests'
 import { testQuestions } from '../data(temporary)/testQuestions'
+import "../components/Button.css"
 
 export default function TestPage() {
   const { id } = useParams()
@@ -18,7 +19,7 @@ export default function TestPage() {
     return (
       <div>
         <h2>Тест не найден</h2>
-        <Link to="/tests">Вернуться к тестам</Link>
+        <Link to="/tests" >Вернуться к тестам</Link>
       </div>
     )
   }
@@ -35,6 +36,7 @@ if (!started) {
       <p>Количество вопросов: {test.questions}</p>
 
       <button
+          className="button button-primary"
         onClick={() => setStarted(true)}
         disabled={questions.length === 0}
       >
@@ -104,7 +106,7 @@ if (!started) {
 
         <h2>{percentage}%</h2>
 
-        <button onClick={handleRestart}>
+        <button onClick={handleRestart} className="button button-primary">
           Пройти ещё раз
         </button>
 
@@ -148,6 +150,7 @@ if (!started) {
       <div style={{ display: 'grid', gap: 12 }}>
         {question.options.map((option, index) => (
           <button
+              className="button button-secondary"
             key={index}
             onClick={() => handleAnswer(index)}
             style={{
@@ -156,9 +159,6 @@ if (!started) {
               border: selectedAnswer === index
                 ? '2px solid #2563eb'
                 : '1px solid #e5e5e5',
-              background: selectedAnswer === index
-                ? '#eff6ff'
-                : 'white',
               textAlign: 'left',
               cursor: 'pointer',
             }}
@@ -177,6 +177,7 @@ if (!started) {
         }}
       >
         <button
+            className="button button-primary"
           onClick={() => setCurrentIndex((prev) => prev - 1)}
           disabled={currentIndex === 0}
         >
@@ -184,6 +185,7 @@ if (!started) {
         </button>
 
         <button
+            className="button button-primary"
           onClick={handleNext}
           disabled={selectedAnswer === undefined}
         >

@@ -1,32 +1,60 @@
-import { Link } from 'react-router-dom'
+
+import { Link, NavLink } from 'react-router-dom'
+import './NavBar.css'
 
 export default function NavBar({ user, onLogout }) {
   return (
-    <nav
-      style={{
-        display: 'flex',
-        gap: 16,
-        alignItems: 'center',
-        padding: '12px 20px',
-        borderBottom: '1px solid #e5e5e5',
-      }}
-    >
-      <Link to="/" style={{ textDecoration: 'none', color: '#111' }}>
-        <strong>ПДД для СИМ</strong>
+    <nav className="navbar">
+      <Link to="/" className="navbar-brand">
+        <span className="navbar-logo">
+          <span>СИМ</span>
+        </span>
+        <span className="navbar-brand-text">
+          <strong>ПДД для СИМ</strong>
+          <small>Правила и безопасность</small>
+        </span>
       </Link>
-        <Link to="/tests">Проверка знаний</Link>
-      <div style={{ flex: 1 }} />
-      {user ? (
-        <>
-          <span style={{ color: '#555' }}>{user.email}</span>
-          <button onClick={onLogout}>Выйти</button>
-        </>
-      ) : (
-        <>
-          <Link to="/login">Войти</Link>
-          <Link to="/register">Регистрация</Link>
-        </>
-      )}
+
+      <div className="navbar-links">
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            isActive ? 'nav-link active' : 'nav-link'
+          }
+        >
+          Правила
+        </NavLink>
+
+        <NavLink
+          to="/tests"
+          className={({ isActive }) =>
+            isActive ? 'nav-link nav-link-tests active' : 'nav-link nav-link-tests'
+          }
+        >
+          Проверка знаний
+        </NavLink>
+      </div>
+
+      <div className="navbar-account">
+        {user ? (
+          <>
+            <span className="navbar-email">{user.email}</span>
+            <button className="nav-button" onClick={onLogout}>
+              Выйти
+            </button>
+          </>
+        ) : (
+          <>
+            <NavLink to="/login" className="nav-link">
+              Войти
+            </NavLink>
+            <NavLink to="/register" className="nav-button nav-register">
+              Регистрация
+            </NavLink>
+          </>
+        )}
+      </div>
     </nav>
   )
 }

@@ -1,46 +1,45 @@
+
 import { Link } from 'react-router-dom'
 import { tests } from '../data(temporary)/tests'
+import '../components/Card.css'
+import './TestsPage.css'
 
 export default function TestsPage() {
   return (
-    <div>
-      <h1>Тестирование</h1>
-      <p style={{ color: '#555' }}>
-        Выберите тест, чтобы проверить свои знания правил управления СИМ.
-      </p>
+    <main className="page-container tests-page">
+      <header className="tests-page-header">
+        <h1 className="tests-page-title">Тестирование</h1>
 
-      <div style={{ display: 'grid', gap: 12 }}>
+        <p className="tests-page-description">
+          Выберите тест, чтобы проверить свои знания правил
+          управления СИМ.
+        </p>
+      </header>
+
+      <section className="tests-grid" aria-label="Список тестов">
         {tests.map((test) => (
           <Link
             key={test.id}
             to={`/tests/${test.id}`}
-            style={{
-              display: 'block',
-              border: '1px solid #e5e5e5',
-              borderRadius: 8,
-              padding: 16,
-              textDecoration: 'none',
-              color: 'inherit',
-            }}
+            className="card test-card"
           >
-            <h3 style={{ margin: 0 }}>{test.title}</h3>
+            <div className="card__content">
+              <h2 className="card__title">
+                {test.title}
+              </h2>
 
-            <p style={{ margin: '4px 0 12px', color: '#555' }}>
-              {test.description}
-            </p>
+              <p className="card__description">
+                {test.description}
+              </p>
 
-            <div style={{
-              display: 'flex',
-              gap: 20,
-              color: '#777',
-              fontSize: 14,
-            }}>
-              <span>⏱ {test.duration} мин.</span>
-              <span>Вопросов: {test.questions}</span>
+              <div className="test-card-meta">
+                <span>⏱ {test.duration} мин.</span>
+                <span>Вопросов: {test.questions}</span>
+              </div>
             </div>
           </Link>
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }
