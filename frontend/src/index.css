@@ -1,5 +1,4 @@
 
-/* ===== 1. Цветовая палитра ===== */
 
 :root {
   font-family: 'Inter', sans-serif;
@@ -17,20 +16,19 @@
 
   --color-border: #e9e7e0;
 
-  /* ===== 2. Скругления ===== */
 
   --radius-small: 8px;
   --radius-medium: 12px;
   --radius-large: 18px;
 
-  /* ===== 3. Тени ===== */
+
 
   --shadow-card: 0 2px 10px rgba(40, 35, 20, 0.04);
 
   --font-main: 'Inter', sans-serif;
 }
 
-/* ===== 4. Базовые настройки ===== */
+
 
 * {
   box-sizing: border-box;
@@ -64,14 +62,14 @@ a {
   text-decoration: none;
 }
 
-/* ===== 7. Кнопки ===== */
+
 
 button {
   font: inherit;
   cursor: pointer;
 }
 
-/* ===== 8. Поля ввода ===== */
+
 
 input,
 textarea,
@@ -80,14 +78,14 @@ select {
   color: var(--color-text);
 }
 
-/* ===== 9. Общие контейнеры ===== */
+
 
 .page-container {
   width: min(100% - 40px, 1100px);
   margin: 0 auto;
 }
 
-/* ===== 10. Выделение текста ===== */
+
 
 ::selection {
   background-color: var(--color-primary-light);
