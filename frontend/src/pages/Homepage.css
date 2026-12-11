@@ -1,0 +1,84 @@
+
+
+.home-page {
+  padding-top: 40px;
+  padding-bottom: 56px;
+}
+
+
+
+.home-page-header {
+  margin-bottom: 28px;
+}
+
+.home-page-title {
+  margin: 0 0 10px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.home-page-description {
+  max-width: 680px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+
+.home-page-error {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+
+  background: #FFF0EE;
+  border: 1px solid #F3D0CA;
+  border-radius: var(--radius-medium);
+
+  color: #B44235;
+  font-size: 14px;
+}
+
+
+/* Сетка тем */
+
+.topics-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(260px, 1fr)
+  );
+  gap: 18px;
+}
+
+
+
+
+.topic-card {
+  min-height: 130px;
+}
+
+
+/* Адаптация для мобильных устройств */
+
+@media (max-width: 600px) {
+  .home-page {
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .home-page-header {
+    margin-bottom: 22px;
+  }
+
+  .home-page-title {
+    font-size: 26px;
+  }
+
+  .topics-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

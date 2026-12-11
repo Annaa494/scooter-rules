@@ -4,7 +4,7 @@ from pathlib import Path
 
 class UserStorage:
     """In-memory хранилище пользователей.
-    Позже заменим на класс с SQLAlchemy — интерфейс (get/exists/create) сохранится."""
+    Позже заменим на класс с SQLAlchemy, интерфейс (get/exists/create) сохранится."""
 
     def __init__(self):
         self._users: dict[str, dict] = {}
@@ -21,7 +21,7 @@ class UserStorage:
 
 
 class RulesStorage:
-    """Правила из JSON. Позже — SELECT из topics/rules."""
+    """Правила из JSON. Позже SELECT из topics/rules."""
 
     def __init__(self, path: Path):
         with open(path, encoding="utf-8") as f:

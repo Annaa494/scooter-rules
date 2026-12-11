@@ -47,33 +47,32 @@
 
 
 
+/* Наведение на карточки-ссылки и карточки-кнопки */
 
-.card:hover {
+.card:is(a, button):hover {
   transform: translateY(-4px);
-
   border-color: rgba(217, 138, 34, 0.35);
-
   box-shadow: 0 12px 24px rgba(40, 35, 20, 0.08);
 }
 
-.card:hover::after {
+.card:is(a, button):hover::after {
   opacity: 1;
 }
 
 
+/* Нажатие */
 
-.card:active {
+.card:is(a, button):active {
   transform: translateY(-2px);
 }
 
 
 /* Фокус с клавиатуры */
 
-.card:focus-visible {
+.card:is(a, button):focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
-
 
 /* Содержимое карточки */
 

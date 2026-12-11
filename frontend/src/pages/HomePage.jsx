@@ -1,39 +1,56 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../api'
+import '../components/Card.css'
+import './HomePage.css'
 
 export default function HomePage() {
   const [topics, setTopics] = useState([])
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.getTopics().then(setTopics).catch((e) => setError(e.message))
+    api.getTopics()
+      .then(setTopics)
+      .catch((e) => setError(e.message))
   }, [])
 
   return (
-    <div>
-      <h1>Правила для электросамокатов</h1>
-      <p style={{ color: '#555' }}>Выберите тему, чтобы изучить правила и штрафы.</p>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
-      <div style={{ display: 'grid', gap: 12 }}>
-        {topics.map((t) => (
+    <main className="page-container home-page">
+      <header className="home-page-header">
+        <h1 className="home-page-title">
+          Правила для электросамокатов
+        </h1>
+
+        <p className="home-page-description">
+          Выберите тему, чтобы изучить правила и штрафы.
+        </p>
+      </header>
+
+      {error && (
+        <p className="home-page-error" role="alert">
+          {error}
+        </p>
+      )}
+
+      <section className="topics-grid" aria-label="Темы правил">
+        {topics.map((topic) => (
           <Link
-            key={t.id}
-            to={`/topics/${t.id}`}
-            style={{
-              display: 'block',
-              border: '1px solid #e5e5e5',
-              borderRadius: 8,
-              padding: 16,
-              textDecoration: 'none',
-              color: 'inherit',
-            }}
+            key={topic.id}
+            to={`/topics/${topic.id}`}
+            className="card topic-card"
           >
-            <h3 style={{ margin: 0 }}>{t.title}</h3>
-            <p style={{ margin: '4px 0 0', color: '#555' }}>{t.description}</p>
+            <div className="card__content">
+              <h2 className="card__title">
+                {topic.title}
+              </h2>
+
+              <p className="card__description">
+                {topic.description}
+              </p>
+            </div>
           </Link>
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }

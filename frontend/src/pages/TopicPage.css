@@ -1,0 +1,139 @@
+
+/* Страница темы */
+
+.topic-page {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+
+/* Ссылка назад */
+
+.topic-back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.topic-back-link:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+
+/* Заголовок страницы */
+
+.topic-page-header {
+  margin-bottom: 28px;
+}
+
+.topic-page-title {
+  margin: 0 0 10px;
+
+  color: var(--color-text);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.topic-page-description {
+  max-width: 760px;
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* Список правил */
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+
+/* Карточка правила */
+
+.rule-card {
+  padding: 22px;
+}
+
+.rule-card .card__title {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.rule-card-text {
+  margin: 0;
+
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+
+/* Информация о штрафе */
+
+.rule-card-penalty {
+  margin: 16px 0 0;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--color-border);
+
+  color: #B44235;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* Ошибка и загрузка */
+
+.topic-error {
+  padding: 14px 16px;
+
+  background: #FFF0EE;
+  border: 1px solid #F3D0CA;
+  border-radius: var(--radius-medium);
+
+  color: #B44235;
+  font-size: 14px;
+}
+
+.topic-loading {
+  color: var(--color-text-secondary);
+  font-size: 15px;
+}
+
+
+/* Адаптация */
+
+@media (max-width: 600px) {
+  .topic-page {
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+
+  .topic-page-header {
+    margin-bottom: 22px;
+  }
+
+  .topic-page-title {
+    font-size: 26px;
+  }
+
+  .rules-grid {
+    gap: 14px;
+  }
+
+  .rule-card {
+    padding: 18px;
+  }
+}
