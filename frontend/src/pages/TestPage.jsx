@@ -1,80 +1,223 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { tests } from '../data(temporary)/tests'
-import { testQuestions } from '../data(temporary)/testQuestions'
-import "../components/Button.css"
+import { useEffect, useState } from 'react'
+
+import '../components/Button.css'
+import '../components/Card.css'
+import './TestPage.css'
+import { api } from '../api'
+
 
 export default function TestPage() {
   const { id } = useParams()
 
-  const test = tests.find((t) => t.id === id)
-  const questions = testQuestions[id] || []
+  const [test, setTest] = useState(null)
+  const [questions, setQuestions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answers, setAnswers] = useState({})
   const [finished, setFinished] = useState(false)
-    const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(false)
+
+  // Загружаем тест и его вопросы с сервера
+
+  useEffect(() => {
+    let isActive = true
+
+    setLoading(true)
+    setError('')
+    setTest(null)
+    setQuestions([])
+
+    // Сбрасываем прохождение при смене теста
+    setCurrentIndex(0)
+    setAnswers({})
+    setFinished(false)
+    setStarted(false)
+
+    api.getTest(id)
+      .then((data) => {
+        if (!isActive) return
+
+        setTest(data.test)
+        setQuestions(data.questions || [])
+      })
+      .catch((e) => {
+        if (isActive) {
+          setError(e.message)
+        }
+      })
+      .finally(() => {
+        if (isActive) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      isActive = false
+    }
+  }, [id])
+
+
+  // Экран загрузки
+
+  if (loading) {
+    return (
+      <main className="page-container test-page">
+        <p className="test-loading">Загрузка теста…</p>
+      </main>
+    )
+  }
+
+
+  // Ошибка загрузки
+
+  if (error) {
+    return (
+      <main className="page-container test-page">
+        <p className="test-page-error" role="alert">
+          {error}
+        </p>
+
+        <Link to="/tests" className="test-back-link">
+          Вернуться к тестам
+        </Link>
+      </main>
+    )
+  }
+
+
+  // Тест не найден
 
   if (!test) {
     return (
-      <div>
+      <main className="page-container test-page">
         <h2>Тест не найден</h2>
-        <Link to="/tests" >Вернуться к тестам</Link>
-      </div>
+
+        <Link to="/tests" className="test-back-link">
+          Вернуться к тестам
+        </Link>
+      </main>
     )
   }
-if (!started) {
-  return (
-    <div>
-      <Link to="/tests">← Все тесты</Link>
 
-      <h1>{test.title}</h1>
 
-      <p>{test.description}</p>
+  // Начальный экран теста
 
-      <p>Время прохождения: {test.duration} мин.</p>
-      <p>Количество вопросов: {test.questions}</p>
+  if (!started) {
+    return (
+      <main className="page-container test-page">
+        <Link to="/tests" className="test-back-link">
+          ← Все тесты
+        </Link>
 
-      <button
-          className="button button-primary"
-        onClick={() => setStarted(true)}
-        disabled={questions.length === 0}
-      >
-        Начать тест
-      </button>
+        <section className="card test-intro-card">
+          <div className="card__content">
+            <h1 className="test-page-title">
+              {test.title}
+            </h1>
 
-      {questions.length === 0 && (
-        <p>Вопросы пока не добавлены.</p>
-      )}
-    </div>
-  )
-}
+            <p className="test-page-description">
+              {test.description}
+            </p>
+
+            <div className="test-details">
+              <span>⏱ {test.duration} мин.</span>
+              <span>Вопросов: {questions.length}</span>
+            </div>
+
+            {questions.length === 0 && (
+              <p className="test-empty-message">
+                Вопросы пока не добавлены.
+              </p>
+            )}
+
+            <button
+              className="button button-primary"
+              onClick={() => setStarted(true)}
+              disabled={questions.length === 0}
+            >
+              Начать тест
+            </button>
+          </div>
+        </section>
+      </main>
+    )
+  }
+
+
+  // Проверка наличия вопросов
 
   if (questions.length === 0) {
     return (
-      <div>
+      <main className="page-container test-page">
         <h2>{test.title}</h2>
+
         <p>Вопросы для этого теста пока не добавлены.</p>
-        <Link to="/tests">Вернуться к тестам</Link>
-      </div>
+
+        <Link to="/tests" className="test-back-link">
+          Вернуться к тестам
+        </Link>
+      </main>
     )
   }
 
+
+  // Текущий вопрос
+
   const question = questions[currentIndex]
+
+  const hasAnswered = Object.prototype.hasOwnProperty.call(
+    answers,
+    question.id
+  )
+
   const selectedAnswer = answers[question.id]
+  const isCorrect = selectedAnswer === question.correctAnswer
+
+
+  // Подсчёт правильных ответов
 
   const correctCount = questions.filter(
-    (q) => answers[q.id] === q.correctAnswer
+    (q) =>
+      Object.prototype.hasOwnProperty.call(answers, q.id) &&
+      answers[q.id] === q.correctAnswer
   ).length
 
+
+  // Список неправильных ответов
+
+  const wrongAnswers = questions.filter(
+    (q) =>
+      Object.prototype.hasOwnProperty.call(answers, q.id) &&
+      answers[q.id] !== q.correctAnswer
+  )
+
+
+  // Прогресс прохождения
+
+  const progress =
+    ((currentIndex + (hasAnswered ? 1 : 0)) / questions.length) * 100
+
+
+  // Выбор ответа
+
   const handleAnswer = (optionIndex) => {
+    if (hasAnswered) return
+
     setAnswers((prev) => ({
       ...prev,
       [question.id]: optionIndex,
     }))
   }
 
+
+  // Переход к следующему вопросу
+
   const handleNext = () => {
+    if (!hasAnswered) return
+
     if (currentIndex === questions.length - 1) {
       setFinished(true)
     } else {
@@ -82,12 +225,18 @@ if (!started) {
     }
   }
 
+
+  // Перезапуск теста
+
   const handleRestart = () => {
-  setCurrentIndex(0)
-  setAnswers({})
-  setFinished(false)
-  setStarted(false)
-}
+    setCurrentIndex(0)
+    setAnswers({})
+    setFinished(false)
+    setStarted(false)
+  }
+
+
+  // Экран результатов
 
   if (finished) {
     const percentage = Math.round(
@@ -95,105 +244,213 @@ if (!started) {
     )
 
     return (
-      <div>
-        <h1>Тест завершён!</h1>
+      <main className="page-container test-page">
+        <section className="test-result">
+          <Link to="/tests" className="test-back-link">
+            ← Все тесты
+          </Link>
 
-        <h2>{test.title}</h2>
+          <header className="test-result-header">
+            <h1>Тест завершён!</h1>
 
-        <p>
-          Правильных ответов: {correctCount} из {questions.length}
-        </p>
+            <h2>{test.title}</h2>
 
-        <h2>{percentage}%</h2>
+            <div className="test-result-score">
+              <span className="test-result-percentage">
+                {percentage}%
+              </span>
 
-        <button onClick={handleRestart} className="button button-primary">
-          Пройти ещё раз
-        </button>
+              <p>
+                Правильных ответов: {correctCount} из {questions.length}
+              </p>
+            </div>
+          </header>
 
-        <Link to="/tests" style={{ marginLeft: 12 }}>
-          К каталогу тестов
-        </Link>
-      </div>
+          {wrongAnswers.length > 0 ? (
+            <section className="test-review">
+              <h2>Разбор ошибок</h2>
+
+              <p className="test-review-description">
+                Посмотри, в каких вопросах ты ошибся,
+                и запомни правильные ответы.
+              </p>
+
+              <div className="test-review-list">
+                {wrongAnswers.map((q) => {
+                  const questionNumber =
+                    questions.findIndex((item) => item.id === q.id) + 1
+
+                  return (
+                    <article
+                      key={q.id}
+                      className="card test-review-card"
+                    >
+                      <div className="card__content">
+                        <h3 className="card__title">
+                          Вопрос {questionNumber}. {q.text}
+                        </h3>
+
+                        <p className="test-review-wrong">
+                          <strong>Твой ответ:</strong>{' '}
+                          {q.options[answers[q.id]]}
+                        </p>
+
+                        <p className="test-review-correct">
+                          <strong>Правильный ответ:</strong>{' '}
+                          {q.options[q.correctAnswer]}
+                        </p>
+
+                        <p className="test-review-explanation">
+                          {q.explanation ||
+                            'Пояснение к этому вопросу пока не добавлено.'}
+                        </p>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+            </section>
+          ) : (
+            <div className="test-all-correct">
+              Отличный результат! Все ответы правильные!
+            </div>
+          )}
+
+          <div className="test-result-actions">
+            <button
+              onClick={handleRestart}
+              className="button button-primary"
+            >
+              Пройти ещё раз
+            </button>
+
+            <Link to="/tests" className="test-back-link">
+              К каталогу тестов
+            </Link>
+          </div>
+        </section>
+      </main>
     )
   }
 
+
+  // Экран прохождения теста
+
   return (
-    <div>
-      <Link to="/tests">← Все тесты</Link>
+    <main className="page-container test-page">
+      <Link to="/tests" className="test-back-link">
+        ← Все тесты
+      </Link>
 
-      <h1>{test.title}</h1>
+      <header className="test-question-header">
+        <h1 className="test-page-title">
+          {test.title}
+        </h1>
 
-      <p>
-        Вопрос {currentIndex + 1} из {questions.length}
-      </p>
+        <p className="test-progress-label">
+          Вопрос {currentIndex + 1} из {questions.length}
+        </p>
 
-      <div
-        style={{
-          height: 6,
-          background: '#e5e5e5',
-          borderRadius: 10,
-          marginBottom: 24,
-        }}
-      >
         <div
-          style={{
-            height: '100%',
-            width: `${((currentIndex) / questions.length) * 100}%`,
-            background: '#2563eb',
-            borderRadius: 10,
-          }}
-        />
-      </div>
-
-      <h2>{question.text}</h2>
-
-      <div style={{ display: 'grid', gap: 12 }}>
-        {question.options.map((option, index) => (
-          <button
-              className="button button-secondary"
-            key={index}
-            onClick={() => handleAnswer(index)}
-            style={{
-              padding: 16,
-              borderRadius: 8,
-              border: selectedAnswer === index
-                ? '2px solid #2563eb'
-                : '1px solid #e5e5e5',
-              textAlign: 'left',
-              cursor: 'pointer',
-            }}
-          >
-            {option}
-          </button>
-        ))}
-      </div>
-
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          marginTop: 24,
-          gap: 12,
-        }}
-      >
-        <button
-            className="button button-primary"
-          onClick={() => setCurrentIndex((prev) => prev - 1)}
-          disabled={currentIndex === 0}
+          className="test-progress"
+          role="progressbar"
+          aria-label="Прогресс теста"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
         >
-          Назад
-        </button>
+          <div
+            className="test-progress-fill"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </header>
 
-        <button
-            className="button button-primary"
-          onClick={handleNext}
-          disabled={selectedAnswer === undefined}
-        >
-          {currentIndex === questions.length - 1
-            ? 'Завершить тест'
-            : 'Далее'}
-        </button>
-      </div>
-    </div>
+      <section className="card test-question-card">
+        <div className="card__content">
+          <h2 className="test-question-title">
+            {question.text}
+          </h2>
+
+          <div className="test-options">
+            {question.options.map((option, index) => {
+              let optionClass = 'button button-secondary test-option'
+
+              if (hasAnswered && index === question.correctAnswer) {
+                optionClass += ' test-option-correct'
+              } else if (
+                hasAnswered &&
+                index === selectedAnswer &&
+                !isCorrect
+              ) {
+                optionClass += ' test-option-incorrect'
+              }
+
+              return (
+                <button
+                  type="button"
+                  className={optionClass}
+                  key={index}
+                  onClick={() => handleAnswer(index)}
+                  disabled={hasAnswered}
+                  aria-pressed={selectedAnswer === index}
+                >
+                  {option}
+                </button>
+              )
+            })}
+          </div>
+
+          {hasAnswered && (
+            <div
+              className={`test-feedback ${
+                isCorrect
+                  ? 'test-feedback-correct'
+                  : 'test-feedback-incorrect'
+              }`}
+              role="status"
+            >
+              <h3>
+                {isCorrect ? 'Правильно!' : 'Неправильно'}
+              </h3>
+
+              {!isCorrect && (
+                <p>
+                  Правильный ответ:{' '}
+                  <strong>
+                    {question.options[question.correctAnswer]}
+                  </strong>
+                </p>
+              )}
+
+              <p>
+                {question.explanation ||
+                  'Пояснение к этому вопросу пока не добавлено.'}
+              </p>
+            </div>
+          )}
+
+          <div className="test-controls">
+            <button
+              className="button button-primary"
+              onClick={() => setCurrentIndex((prev) => prev - 1)}
+              disabled={currentIndex === 0}
+            >
+              Назад
+            </button>
+
+            <button
+              className="button button-primary"
+              onClick={handleNext}
+              disabled={!hasAnswered}
+            >
+              {currentIndex === questions.length - 1
+                ? 'Завершить тест'
+                : 'Далее'}
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
   )
 }

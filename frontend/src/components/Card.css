@@ -1,5 +1,5 @@
 
-/* Общая карточка*/
+
 
 .card {
   display: block;
@@ -25,7 +25,7 @@
 }
 
 
-/* Градиент сверху при наведении */
+
 
 .card::after {
   content: "";
@@ -47,7 +47,7 @@
 
 
 
-/* Наведение на карточки-ссылки и карточки-кнопки */
+
 
 .card:is(a, button):hover {
   transform: translateY(-4px);
@@ -60,21 +60,21 @@
 }
 
 
-/* Нажатие */
+
 
 .card:is(a, button):active {
   transform: translateY(-2px);
 }
 
 
-/* Фокус с клавиатуры */
+
 
 .card:is(a, button):focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 
-/* Содержимое карточки */
+
 
 .card__content {
   position: relative;

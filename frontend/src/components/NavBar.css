@@ -131,6 +131,9 @@
 .nav-button:hover {
   background: #45453e;
 }
+.navbar-profile {
+  font-weight: 600;
+}
 
 /* Кнопка регистрации */
 

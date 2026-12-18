@@ -38,13 +38,23 @@ export default function NavBar({ user, onLogout }) {
 
       <div className="navbar-account">
         {user ? (
-          <>
-            <span className="navbar-email">{user.email}</span>
-            <button className="nav-button" onClick={onLogout}>
-              Выйти
-            </button>
-          </>
-        ) : (
+  <>
+    <NavLink
+      to="/profile"
+      className={({ isActive }) =>
+        isActive
+          ? 'nav-link navbar-profile active'
+          : 'nav-link navbar-profile'
+      }
+    >
+      Личный кабинет
+    </NavLink>
+
+    <button className="nav-button" onClick={onLogout}>
+      Выйти
+    </button>
+  </>
+) : (
           <>
             <NavLink to="/login" className="nav-link">
               Войти

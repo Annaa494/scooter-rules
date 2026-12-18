@@ -29,4 +29,6 @@ export const api = {
   me: () => request('/auth/me'),
   getTopics: () => request('/topics'),
   getTopic: (id) => request(`/topics/${id}`),
+  getTests: () => request('/tests'),
+  getTest: (id) => request(`/tests/${id}`),
 }

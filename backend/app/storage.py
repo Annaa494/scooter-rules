@@ -39,7 +39,41 @@ class RulesStorage:
                 return t
         return None
 
+class TestsStorage:
+    """Тесты и вопросы из JSON."""
+
+    def __init__(self, tests_path: Path, questions_path: Path):
+        with open(tests_path, encoding="utf-8") as f:
+            self._tests = json.load(f)
+
+        with open(questions_path, encoding="utf-8") as f:
+            self._questions = json.load(f)
+
+    def get_tests(self):
+        return self._tests
+
+    def get_test(self, test_id: str):
+        test = next(
+            (t for t in self._tests if t["id"] == test_id),
+            None
+        )
+
+        if not test:
+            return None
+
+        return {
+            "test": test,
+            "questions": self._questions.get(test_id, [])
+        }
 
 _data_dir = Path(__file__).parent / "data"
 users_storage = UserStorage()
 rules_storage = RulesStorage(_data_dir / "rules.json")
+_data_dir = Path(__file__).parent / "data"
+
+
+
+tests_storage = TestsStorage(
+    _data_dir / "tests.json",
+    _data_dir / "test_questions.json"
+)

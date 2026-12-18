@@ -1,5 +1,4 @@
 
-/* Страница каталога тестов */
 
 .tests-page {
   padding-top: 40px;
@@ -7,7 +6,7 @@
 }
 
 
-/* Заголовок страницы */
+
 
 .tests-page-header {
   margin-bottom: 28px;
@@ -30,7 +29,7 @@
 }
 
 
-/* Сетка карточек */
+
 
 .tests-grid {
   display: grid;
@@ -42,7 +41,7 @@
 }
 
 
-/* Особенности карточек в каталоге */
+
 
 .test-card {
   min-height: 170px;

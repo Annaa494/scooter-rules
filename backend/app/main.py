@@ -8,7 +8,7 @@ from .auth import (
     verify_password,
 )
 from .models import Token, UserLogin, UserOut, UserRegister
-from .storage import rules_storage, users_storage
+from .storage import rules_storage, users_storage, tests_storage
 
 app = FastAPI(title="E-Scooter Rules API", version="0.1.0")
 
@@ -62,3 +62,22 @@ def get_topic(topic_id: str):
     if not topic:
         raise HTTPException(status_code=404, detail="Тема не найдена")
     return topic
+
+# ---------- Tests ----------
+
+@app.get("/tests")
+def list_tests():
+    return tests_storage.get_tests()
+
+
+@app.get("/tests/{test_id}")
+def get_test(test_id: str):
+    test = tests_storage.get_test(test_id)
+
+    if not test:
+        raise HTTPException(
+            status_code=404,
+            detail="Тест не найден"
+        )
+
+    return test
