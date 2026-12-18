@@ -8,7 +8,7 @@
 
 
 .home-page-header {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 .home-page-title {
@@ -59,7 +59,58 @@
 .topic-card {
   min-height: 130px;
 }
+/* Кнопка перехода к тестам */
 
+.home-hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 24px;
+  padding: 15px 32px;
+
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  border-radius: var(--radius-medium);
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: background 0.2s ease;
+}
+
+.home-hero-button:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Информационный блок */
+
+.home-info-section {
+  width: 100%;
+  margin-top: 26px;
+  padding: 26px 28px;
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.home-info-section h2 {
+  margin: 0 0 14px;
+  font-size: 21px;
+}
+
+.home-info-section p {
+  margin: 0 0 12px;
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.home-info-section p:last-child {
+  margin-bottom: 0;
+}
 
 /* Адаптация для мобильных устройств */
 
