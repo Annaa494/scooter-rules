@@ -104,34 +104,103 @@
   color: var(--color-text-secondary);
   font-size: 12px;
 }
+/* История тестов */
 
-/* Удаление аккаунта */
+.profile-history-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
 
-.profile-delete-section {
-  max-width: 760px;
+.profile-history-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  cursor: pointer;
+  list-style: none;
+
+  color: var(--color-text);
+font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.profile-history-summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-history-summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+
+  border-right: 2px solid var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-text-secondary);
+
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.profile-history-details[open] .profile-history-summary::after {
+  transform: rotate(225deg);
+}
+
+.profile-history-count {
+  margin-left: auto;
+  padding: 3px 10px;
+
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+
+  border-radius: var(--radius-medium);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-history-details[open] .profile-history-list {
+  margin-top: 20px;
+}
+
+
+/* Отдельные разделы настроек профиля */
+
+.profile-separated-section {
   margin-top: 40px;
   padding-top: 24px;
   border-top: 1px solid var(--color-border);
 }
 
-.profile-delete-section h2 {
+.profile-separated-section h2 {
   margin: 0 0 10px;
   font-size: 19px;
   color: var(--color-text);
 }
 
-.profile-delete-section > p {
+.profile-separated-section > p {
   margin-bottom: 20px;
   color: var(--color-text-secondary);
   font-size: 14px;
   line-height: 1.6;
 }
 
+.profile-separated-section form {
+  display: grid;
+  gap: 16px;
+}
+
+/* Кнопка удаления */
+
 .button-danger {
   background: #B44235;
   color: #FFFFFF;
 }
 
+.button-danger:hover {
+  background: #96372D;
+}
 .button-danger:hover {
   background: #96372D;
 }

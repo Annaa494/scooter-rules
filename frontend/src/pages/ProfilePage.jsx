@@ -307,44 +307,53 @@ export default function ProfilePage({ onLogout }) {
 
       {/* История тестов */}
 
-      <section className="profile-section">
-        <h2>История прохождения</h2>
+{/* История тестов */}
 
-        {results.length === 0 ? (
-          <p className="profile-hint">
-            Вы пока не проходили тесты.
-          </p>
-        ) : (
-          <div className="profile-history-list">
-            {results.map((result) => (
-              <article
-                key={result.id}
-                className="card profile-history-card"
-              >
-                <div className="card__content">
-                  <div className="profile-history-top">
-                    <h3>{result.test_title}</h3>
-                    <strong>{result.percentage}%</strong>
-                  </div>
+<section className="profile-history-section">
+  <details className="profile-history-details">
+    <summary className="profile-history-summary">
+      <span>История прохождения</span>
+      <span className="profile-history-count">
+        {results.length}
+      </span>
+    </summary>
 
-                  <p>
-                    Правильных ответов: {result.correct_answers} из{' '}
-                    {result.total_questions}
-                  </p>
+    {results.length === 0 ? (
+      <p className="profile-hint">
+        Вы пока не проходили тесты.
+      </p>
+    ) : (
+      <div className="profile-history-list">
+        {results.map((result) => (
+          <article
+            key={result.id}
+            className="card profile-history-card"
+          >
+            <div className="card__content">
+              <div className="profile-history-top">
+                <h3>{result.test_title}</h3>
+                <strong>{result.percentage}%</strong>
+              </div>
 
-                  <span className="profile-history-date">
-                    {new Date(result.created_at).toLocaleString('ru-RU')}
-                  </span>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+              <p>
+                Правильных ответов: {result.correct_answers} из{' '}
+                {result.total_questions}
+              </p>
+
+              <span className="profile-history-date">
+                {new Date(result.created_at).toLocaleString('ru-RU')}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </details>
+</section>
 
       {/* Смена пароля */}
 
-      <section className="card profile-settings-card">
+      <section className="profile-separated-section">
         <div className="card__content">
           <h2 className="card__title">Смена пароля</h2>
 
@@ -410,7 +419,7 @@ export default function ProfilePage({ onLogout }) {
 
       {/* Удаление аккаунта */}
 
-      <section className="profile-delete-section">
+      <section className="profile-separated-section">
         <h2>Удаление аккаунта</h2>
 
         <p>
