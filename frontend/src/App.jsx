@@ -34,6 +34,8 @@ export default function App() {
 
   return (
     <BrowserRouter>
+  <div className="site-background"></div>
+
       <NavBar user={user} onLogout={logout} />
       <main style={{ maxWidth: 900, margin: '0 auto', padding: 20 }}>
         <Routes>

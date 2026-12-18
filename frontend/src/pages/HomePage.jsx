@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { api } from '../api'
 import '../components/Card.css'
 import './HomePage.css'
+import scooterIcon from '../assets/icons/scooter.svg'
 
 export default function HomePage() {
   const [topics, setTopics] = useState([])
@@ -53,6 +54,7 @@ export default function HomePage() {
       </section>
         <Link to="/tests" className="home-hero-button">
         Проверить знания
+          <img src={scooterIcon} alt="" className="button-icon"/>
         </Link>
         <section className="home-info-section">
   <h2>Зачем изучать правила?</h2>

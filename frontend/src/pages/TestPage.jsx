@@ -226,7 +226,7 @@ export default function TestPage() {
   // но результат сохраняется только для авторизованных.
   if (!getToken()) {
     setSaveMessage(
-      'Войди в аккаунт, чтобы сохранить результат в историю.'
+      'Войдите в аккаунт, чтобы сохранить результат в историю.'
     )
     return
   }
@@ -321,11 +321,6 @@ const handleNext = () => {
             <section className="test-review">
               <h2>Разбор ошибок</h2>
 
-              <p className="test-review-description">
-                Посмотри, в каких вопросах ты ошибся,
-                и запомни правильные ответы.
-              </p>
-
               <div className="test-review-list">
                 {wrongAnswers.map((q) => {
                   const questionNumber =
@@ -342,7 +337,7 @@ const handleNext = () => {
                         </h3>
 
                         <p className="test-review-wrong">
-                          <strong>Твой ответ:</strong>{' '}
+                          <strong>Ваш ответ:</strong>{' '}
                           {q.options[answers[q.id]]}
                         </p>
 
