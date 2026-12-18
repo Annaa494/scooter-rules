@@ -47,7 +47,7 @@ export default function App() {
             path="/profile"
             element={
               user
-                ? <ProfilePage user={user} />
+                ? <ProfilePage user={user} onLogout={logout} />
                 : <Navigate to="/login" replace />
             }
           />

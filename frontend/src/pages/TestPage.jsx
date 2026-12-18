@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import '../components/Button.css'
 import '../components/Card.css'
 import './TestPage.css'
-import { api } from '../api'
+import { api, getToken } from '../api'
 
 
 export default function TestPage() {
@@ -19,6 +19,10 @@ export default function TestPage() {
   const [answers, setAnswers] = useState({})
   const [finished, setFinished] = useState(false)
   const [started, setStarted] = useState(false)
+
+  const [savingResult, setSavingResult] = useState(false)
+  const [saveError, setSaveError] = useState('')
+  const [saveMessage, setSaveMessage] = useState('')
 
   // Загружаем тест и его вопросы с сервера
 
@@ -215,15 +219,43 @@ export default function TestPage() {
 
   // Переход к следующему вопросу
 
-  const handleNext = () => {
-    if (!hasAnswered) return
+  const handleFinish = async () => {
+  setFinished(true)
 
-    if (currentIndex === questions.length - 1) {
-      setFinished(true)
-    } else {
-      setCurrentIndex((prev) => prev + 1)
-    }
+  // Анонимные пользователи могут пройти тест,
+  // но результат сохраняется только для авторизованных.
+  if (!getToken()) {
+    setSaveMessage(
+      'Войди в аккаунт, чтобы сохранить результат в историю.'
+    )
+    return
   }
+
+  setSavingResult(true)
+  setSaveError('')
+  setSaveMessage('')
+
+  try {
+    await api.saveTestResult(id, answers)
+    setSaveMessage('Результат успешно сохранён в истории!')
+  } catch (e) {
+    setSaveError(
+      `Не удалось сохранить результат: ${e.message}`
+    )
+  } finally {
+    setSavingResult(false)
+  }
+}
+
+const handleNext = () => {
+  if (!hasAnswered) return
+
+  if (currentIndex === questions.length - 1) {
+    handleFinish()
+  } else {
+    setCurrentIndex((prev) => prev + 1)
+  }
+}
 
 
   // Перезапуск теста
@@ -233,6 +265,9 @@ export default function TestPage() {
     setAnswers({})
     setFinished(false)
     setStarted(false)
+    setSavingResult(false)
+    setSaveError('')
+    setSaveMessage('')
   }
 
 
@@ -265,7 +300,23 @@ export default function TestPage() {
               </p>
             </div>
           </header>
+          {savingResult && (
+              <p className="test-save-message">
+                Сохраняем результат...
+              </p>
+            )}
 
+            {saveMessage && (
+              <p className="test-save-message">
+                {saveMessage}
+              </p>
+            )}
+
+            {saveError && (
+              <p className="test-page-error" role="alert">
+                {saveError}
+              </p>
+            )}
           {wrongAnswers.length > 0 ? (
             <section className="test-review">
               <h2>Разбор ошибок</h2>

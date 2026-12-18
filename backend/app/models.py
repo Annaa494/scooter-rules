@@ -1,10 +1,9 @@
 from pydantic import BaseModel, EmailStr, Field
 
-
 class UserRegister(BaseModel):
-    email: EmailStr
-    password: str = Field(min_length=6, max_length=128)
-
+    email: str
+    password: str
+    name: str = ""
 
 class UserLogin(BaseModel):
     email: EmailStr
@@ -17,4 +16,23 @@ class Token(BaseModel):
 
 
 class UserOut(BaseModel):
-    email: EmailStr
+    email: str
+    name: str = ""
+    created_at: str | None = None
+
+class UserProfileUpdate(BaseModel):
+    name: str | None = None
+    email: str | None = None
+
+
+class PasswordChange(BaseModel):
+    current_password: str
+    new_password: str
+
+
+class AccountDelete(BaseModel):
+    password: str
+
+
+class TestResultCreate(BaseModel):
+    answers: dict[str, int]

@@ -31,4 +31,42 @@ export const api = {
   getTopic: (id) => request(`/topics/${id}`),
   getTests: () => request('/tests'),
   getTest: (id) => request(`/tests/${id}`),
+  // Профиль
+updateProfile: async (data) => {
+  const result = await request('/auth/me', {
+    method: 'PUT',
+    body: JSON.stringify(data)
+  })
+
+  // После изменения email сохраняем новый токен
+  if (result.access_token) {
+    setToken(result.access_token)
+  }
+
+  return result.user
+},
+
+changePassword: (data) =>
+  request('/auth/me/password', {
+    method: 'PUT',
+    body: JSON.stringify(data)
+  }),
+
+deleteAccount: (password) =>
+  request('/auth/me', {
+    method: 'DELETE',
+    body: JSON.stringify({ password })
+  }),
+
+// Статистика и история
+getMyStats: () => request('/auth/me/stats'),
+
+getMyResults: () => request('/auth/me/results'),
+
+// Сохранение результата теста
+saveTestResult: (testId, answers) =>
+  request(`/tests/${testId}/results`, {
+    method: 'POST',
+    body: JSON.stringify({ answers })
+  }),
 }
